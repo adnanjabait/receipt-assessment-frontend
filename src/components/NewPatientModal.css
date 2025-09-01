@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap');
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  font-family: 'BIZ UDPGothic', -apple-system, Roboto, Helvetica, sans-serif;
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 0;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 16px 24px;
+  border-bottom: 1px solid var(--glay_2);
+}
+
+.modal-title {
+  margin: 0;
+  color: var(--brack);
+  font-family: 'BIZ UDPGothic';
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 150%;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--glay_1);
+}
+
+.modal-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error-message {
+  background: #fff2f2;
+  border: 1px solid var(--red_2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--red_2);
+  font-family: 'BIZ UDPGothic';
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+  margin-bottom: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  color: var(--brack);
+  font-family: 'BIZ UDPGothic';
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 150%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required {
+  color: var(--red_2);
+  font-size: 12px;
+}
+
+.form-input,
+.form-select {
+  padding: 12px 16px;
+  border: 1px solid var(--glay_2);
+  border-radius: 8px;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--brack);
+  background: var(--white);
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--blue_2);
+  box-shadow: 0 0 0 3px rgba(44, 129, 198, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--glay_5);
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glay_2);
+}
+
+.btn-cancel,
+.btn-submit {
+  flex: 1;
+  height: 48px;
+  border-radius: 8px;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 150%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cancel {
+  background: var(--white);
+  color: var(--blue_2);
+  border: 1px solid var(--blue_2);
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: var(--glay_1);
+}
+
+.btn-submit {
+  background: var(--blue_2);
+  color: var(--white);
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--blue_3);
+}
+
+.btn-cancel:disabled,
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .modal-content {
+    width: 95%;
+    margin: 20px;
+  }
+  
+  .modal-header {
+    padding: 20px 20px 12px 20px;
+  }
+  
+  .modal-form {
+    padding: 20px;
+  }
+  
+  .modal-title {
+    font-size: 18px;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .btn-cancel,
+  .btn-submit {
+    width: 100%;
+  }
+}

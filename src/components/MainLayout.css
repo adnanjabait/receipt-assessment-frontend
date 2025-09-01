@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap');
+
+:root {
+  --glay_5: #ACCCE0;
+  --glay_3: #C9D3DE;
+  --white: #FFF;
+  --blue_2: #2C81C6;
+  --brack: #051827;
+  --glay_1: #EFF2F6;
+  --glay_2: #D8E4E9;
+  --blue_3: #1469AF;
+  --red_2: #E40004;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'BIZ UDPGothic', -apple-system, Roboto, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.page-main {
+  display: flex;
+  width: 100vw;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--glay_5);
+  position: relative;
+  font-family: 'BIZ UDPGothic', -apple-system, Roboto, Helvetica, sans-serif;
+}
+
+/* Container Styles */
+.container {
+  display: flex;
+  align-items: flex-start;
+  flex: 1 0 0;
+  align-self: stretch;
+  background: var(--glay_1);
+  position: relative;
+  min-height: 0;
+}
+
+/* Contents Styles */
+.contents {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+  align-self: stretch;
+  background: var(--glay_1);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 70px; /* Space for fixed footer */
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}

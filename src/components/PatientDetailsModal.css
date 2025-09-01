@@ -1,0 +1,651 @@
+@import url('https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap');
+
+/* Patient Details Modal - Simple & Enhanced */
+.patient-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 24, 39, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  font-family: 'BIZ UDPGothic', -apple-system, Roboto, Helvetica, sans-serif;
+  backdrop-filter: blur(4px);
+}
+
+.patient-modal-content {
+  background: var(--white);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 95vh;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(5, 24, 39, 0.3);
+  position: relative;
+  animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.patient-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background: linear-gradient(135deg, var(--blue_2) 0%, var(--blue_3) 100%);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.patient-modal-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+  opacity: 0.5;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.patient-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  backdrop-filter: blur(10px);
+}
+
+.patient-modal-title {
+  margin: 0;
+  color: var(--white);
+  font-family: 'BIZ UDPGothic';
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.patient-id {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.patient-modal-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
+
+.patient-modal-close:hover {
+  background: rgba(228, 0, 4, 0.8);
+  border-color: var(--red_2);
+  transform: scale(1.05);
+}
+
+/* Body */
+.patient-modal-body {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  background: #FAFBFC;
+}
+
+/* Error Message */
+.error-message {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  animation: errorSlideIn 0.3s ease-out;
+}
+
+@keyframes errorSlideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form */
+.patient-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.form-section {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid var(--glay_2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.form-section:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-color: var(--glay_5);
+}
+
+.section-title {
+  margin: 0 0 20px 0;
+  color: var(--blue_2);
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'BIZ UDPGothic';
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--glay_1);
+}
+
+.section-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: var(--blue_2);
+  border-radius: 2px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.span-2 {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: var(--blue_3);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'BIZ UDPGothic';
+  margin-bottom: 4px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 12px 16px;
+  border: 2px solid var(--glay_2);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--brack);
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--blue_2);
+  box-shadow: 0 0 0 3px rgba(44, 129, 198, 0.1), inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--glay_5);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.form-display {
+  padding: 12px 16px;
+  background: var(--glay_1);
+  border: 1px solid var(--glay_2);
+  border-radius: 10px;
+  color: var(--brack);
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.form-display:hover {
+  background: #E8F4FD;
+  border-color: var(--glay_5);
+}
+
+/* Special Display Styles */
+.patient-name {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  background: linear-gradient(135deg, #F8FBFF 0%, var(--glay_1) 100%);
+}
+
+.name-kanji {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brack);
+  line-height: 1.2;
+}
+
+.name-kana {
+  font-size: 14px;
+  color: var(--blue_3);
+  font-weight: 600;
+}
+
+.gender-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--glay_1);
+  border: 1px solid var(--glay_2);
+}
+
+.gender-badge.男性 {
+  background: #E3F2FD;
+  color: #1976D2;
+  border-color: #90CAF9;
+}
+
+.gender-badge.女性 {
+  background: #FCE4EC;
+  color: #C2185B;
+  border-color: #F48FB1;
+}
+
+.store-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.store-icon {
+  font-size: 16px;
+}
+
+.reception-number {
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--blue_2);
+  background: rgba(44, 129, 198, 0.1);
+  border-color: rgba(44, 129, 198, 0.2);
+}
+
+.time-icon {
+  margin-right: 8px;
+}
+
+.prescription-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--glay_1);
+  border: 1px solid var(--glay_2);
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+.status-completed {
+  background: #E8F5E8;
+  color: #2E7D32;
+  border-color: #81C784;
+}
+
+.status-read {
+  background: #E3F2FD;
+  color: #1976D2;
+  border-color: #64B5F6;
+}
+
+.status-draft {
+  background: #FFF3E0;
+  color: #F57C00;
+  border-color: #FFB74D;
+}
+
+.status-processing {
+  background: #FFF8E1;
+  color: #F9A825;
+  border-color: #FFCC02;
+}
+
+.status-default {
+  background: var(--glay_2);
+  color: var(--brack);
+  border-color: var(--glay_3);
+}
+
+.contact-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--blue_2);
+}
+
+.contact-icon {
+  font-size: 16px;
+}
+
+.timestamp {
+  font-family: monospace;
+  font-size: 14px;
+  color: var(--blue_3);
+}
+
+.notes-display {
+  min-height: 80px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  font-style: italic;
+  background: #FAFBFC;
+  border: 1px dashed var(--glay_5);
+}
+
+/* Footer */
+.patient-modal-footer {
+  background: var(--white);
+  border-top: 1px solid var(--glay_2);
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-info {
+  color: var(--blue_3);
+  font-size: 14px;
+}
+
+.footer-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-secondary {
+  background: var(--glay_2);
+  color: var(--brack);
+  border-color: var(--glay_3);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--glay_3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue_2) 0%, var(--blue_3) 100%);
+  color: var(--white);
+  border-color: var(--blue_2);
+  box-shadow: 0 2px 8px rgba(44, 129, 198, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 129, 198, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Loading animation */
+.btn-primary:disabled::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  position: absolute;
+  right: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .patient-modal-overlay {
+    padding: 12px;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .patient-modal-content {
+    max-height: calc(100vh - 40px);
+    border-radius: 16px;
+  }
+
+  .patient-modal-header {
+    padding: 20px 24px;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .header-left {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .patient-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .patient-modal-title {
+    font-size: 20px;
+  }
+
+  .patient-modal-body {
+    padding: 24px;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+
+  .patient-modal-footer {
+    padding: 16px 24px;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .footer-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .patient-modal-overlay {
+    padding: 8px;
+    padding-top: 16px;
+  }
+
+  .patient-modal-header {
+    padding: 16px 20px;
+  }
+
+  .patient-modal-title {
+    font-size: 18px;
+  }
+
+  .patient-modal-body {
+    padding: 20px;
+  }
+
+  .form-section {
+    padding: 16px;
+  }
+
+  .section-title {
+    font-size: 15px;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea,
+  .form-display {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .patient-modal-footer {
+    padding: 12px 20px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .form-section {
+    border-width: 2px;
+  }
+
+  .status-badge,
+  .gender-badge,
+  .btn {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .patient-modal-content {
+    animation: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  .form-section:hover {
+    transform: none;
+  }
+}

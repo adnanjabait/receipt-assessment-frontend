@@ -1,0 +1,1416 @@
+/* Patient Table Styles */
+.patient-table-container {
+  display: flex;
+  padding: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+  align-self: stretch;
+  position: relative;
+  min-width: 0;
+}
+
+/* Dashboard Styles */
+.dashboard {
+  display: flex;
+  height: 40px;
+  padding-left: 8px;
+  align-items: center;
+  gap: 32px;
+  align-self: stretch;
+  position: relative;
+}
+
+.date-time {
+  display: flex;
+  padding: 5px 0;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.year, .month, .day, .hour, .minute, .weekday {
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.date-time .text {
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.status-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.status-1, .status-2 {
+  display: flex;
+  padding: 5px 0;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.status-1 .text, .status-2 .text {
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.status-1 .data, .status-2 .data {
+  color: var(--blue_2);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+/* Search Styles */
+.search {
+  display: flex;
+  min-height: 40px;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+  position: relative;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tag-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+
+.tag {
+  display: flex;
+  height: 40px;
+  padding: 4px 24px;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  border: 1px solid var(--glay_2);
+  position: relative;
+  cursor: pointer;
+}
+
+.tag-current {
+  background: var(--blue_2);
+}
+
+.tag-current .text {
+  color: var(--white);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.tag-clickable {
+  background: var(--white);
+}
+
+.tag-clickable .text {
+  color: var(--blue_2);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.tag-clickable .data {
+  color: var(--blue_2);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.tag-unclickable {
+  background: var(--glay_3);
+  cursor: default;
+}
+
+.tag-unclickable .text, .tag-unclickable .data {
+  color: var(--white);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.input-keyword {
+  display: flex;
+  height: 40px;
+  min-width: 200px;
+  max-width: 360px;
+  padding: 4px 16px 4px 12px;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 300px;
+  border-radius: 24px;
+  border: 1px solid var(--glay_5);
+  background: var(--white);
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-keyword:focus-within {
+  border-color: var(--blue_2);
+  box-shadow: 0 0 0 2px rgba(44, 129, 198, 0.1);
+}
+
+.search-input {
+  flex: 1 0 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.search-input::placeholder {
+  color: var(--glay_5);
+}
+
+.clear-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+}
+
+.clear-search-btn:hover {
+  opacity: 1;
+  background: rgba(172, 204, 224, 0.1);
+}
+
+.clear-search-btn:active {
+  transform: scale(0.95);
+}
+
+.search-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+  color: var(--blue_2);
+  font-size: 14px;
+  font-style: italic;
+  background: rgba(44, 129, 198, 0.05);
+  border-radius: 8px;
+  margin: 8px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.no-results {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  color: var(--glay_3);
+  font-size: 16px;
+  font-style: italic;
+  text-align: center;
+  margin: 20px;
+  border: 2px dashed var(--glay_3);
+  border-radius: 12px;
+  background: rgba(201, 211, 222, 0.1);
+}
+
+/* Patient List Styles */
+.list-patient-group {
+  display: flex;
+  padding: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 4px 4px 0 rgba(99, 123, 138, 0.25);
+  position: relative;
+  overflow-x: auto;
+  min-width: 0;
+  flex: 1;
+}
+
+.list-patient-head {
+  display: flex;
+  padding: 8px;
+  align-items: flex-start;
+  gap: 20px;
+  align-self: stretch;
+  border-bottom: 1px solid var(--glay_2);
+  position: relative;
+  min-width: 800px;
+}
+
+.list-patient-head .item-1 {
+  display: flex;
+  padding: 2px 0 1px 0;
+  align-items: center;
+  align-content: center;
+  flex: 1 0 0;
+  flex-wrap: wrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.list-patient-head .item-2 {
+  display: flex;
+  width: 56px;
+  padding: 2px 0 1px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.list-patient-head .item-3 {
+  display: flex;
+  padding: 2px 0 1px 0;
+  align-items: center;
+  align-content: center;
+  flex: 1 0 0;
+  flex-wrap: wrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.list-patient-head .item-4 {
+  display: flex;
+  width: 96px;
+  padding: 2px 0 1px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.list-patient-head .item-4:nth-of-type(3) {
+  width: 64px;
+}
+
+.list-patient-head .item-5 {
+  display: flex;
+  width: 48px;
+  padding: 2px 0 1px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.list-patient-head .item-7 {
+  display: flex;
+  width: 80px;
+  padding: 2px 0 1px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.list-patient-head .item-8 {
+  display: flex;
+  width: 64px;
+  padding: 2px 0 1px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.list-patient-head .item-9 {
+  display: flex;
+  width: 48px;
+  padding: 2px 0 1px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.list-patient-head .text {
+  color: var(--blue_3);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.list-patient-head .item-1 .text {
+  width: 32px;
+}
+
+.list-patient-head .item-2 .text {
+  width: 32px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.list-patient-head .item-3 .text {
+  width: 56px;
+}
+
+.list-patient-head .item-4 .text {
+  width: 56px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.list-patient-head .item-4:nth-of-type(3) .text {
+  width: 32px;
+}
+
+.list-patient-head .item-5 .text {
+  width: 32px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.list-patient-head .item-7 .text {
+  width: 32px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.list-patient-head .item-8 .text {
+  width: 48px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.list-patient-head .item-9 .text {
+  width: 32px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* Patient List Body */
+.list-patient-body {
+  height: calc(7 * 69px); /* Exactly 7 rows of 69px each */
+  align-self: stretch;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  direction: rtl; /* Right-to-left to put scrollbar on left */
+}
+
+.list-patient-body > * {
+  direction: ltr; /* Reset direction for content */
+}
+
+.list-patient-row {
+  display: flex;
+  padding: 8px;
+  align-items: center;
+  gap: 20px;
+  align-self: stretch;
+  background: var(--white);
+  position: relative;
+  border-bottom: 1px solid var(--glay_2);
+  min-height: 69px;
+  min-width: 800px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.list-patient-row:hover {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFF3C4 50%, #FFFBEB 100%);
+  box-shadow: 0 2px 8px rgba(44, 129, 198, 0.25);
+  transform: translateY(-1px);
+  border-left: 3px solid var(--blue_2);
+}
+
+.list-patient-row.highlighted {
+  background: #F2F8FF;
+}
+
+.list-patient-row.highlighted:hover {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFF3C4 50%, #FFFBEB 100%);
+  box-shadow: 0 3px 12px rgba(44, 129, 198, 0.3);
+  transform: translateY(-1px);
+  border-left: 3px solid var(--blue_2);
+}
+
+/* Enhanced text visibility on hover */
+.list-patient-row:hover .patient-name,
+.list-patient-row:hover .tennpo-name {
+  color: var(--blue_3);
+  font-weight: 700;
+}
+
+/* Search result highlighting animation */
+.list-patient-row.search-result {
+  animation: searchResultHighlight 0.8s ease-out;
+}
+
+@keyframes searchResultHighlight {
+  0% {
+    background: rgba(44, 129, 198, 0.15);
+    transform: scale(1.01);
+  }
+  100% {
+    background: inherit;
+    transform: scale(1);
+  }
+}
+
+.list-patient-row:hover .rennraku {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.list-patient-row:hover .badge {
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(228, 0, 4, 0.3);
+}
+
+.tennpo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1 0 0;
+  position: relative;
+}
+
+.tennpo-name {
+  align-self: stretch;
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.uketsuke {
+  display: flex;
+  width: 56px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.uketsuke-id {
+  flex: 1 0 0;
+  color: var(--brack);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.raiten {
+  display: flex;
+  width: 64px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.raiten-time {
+  width: 96px;
+  flex-shrink: 0;
+  color: var(--brack);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.patient {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+  position: relative;
+}
+
+.patient-kana {
+  align-self: stretch;
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.patient-name {
+  align-self: stretch;
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.birth {
+  display: flex;
+  width: 96px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.birth-date {
+  width: 96px;
+  flex-shrink: 0;
+  color: var(--brack);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.sex {
+  display: flex;
+  width: 48px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.male-female {
+  width: 56px;
+  flex-shrink: 0;
+  color: var(--brack);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.item {
+  display: flex;
+  width: 80px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.item-detail {
+  color: var(--brack);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.syohou {
+  display: flex;
+  width: 64px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.syohou-kind {
+  flex: 1 0 0;
+  color: var(--brack);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.status {
+  display: flex;
+  width: 48px;
+  padding: 12px 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  opacity: 0.72;
+  position: relative;
+}
+
+.progress {
+  color: var(--brack);
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  position: relative;
+}
+
+.rennraku {
+  width: 48px;
+  height: 48px;
+  opacity: 0.72;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rennraku svg {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  padding: 1.333px 2.667px;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  position: absolute;
+  left: 4px;
+  top: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  height: 20px;
+  width: 20px;
+  padding: 0 6px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  border-radius: 200px;
+  border: 2px solid #F2F8FF;
+  background: var(--red_2);
+  position: absolute;
+  left: 24px;
+  top: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.count {
+  color: var(--white);
+  text-align: right;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'BIZ UDPGothic';
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  position: relative;
+}
+
+.loading, .error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: var(--brack);
+  font-size: 16px;
+}
+
+.error {
+  color: var(--red_2);
+}
+
+/* Search highlighting */
+.search-highlight {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFF3C4 100%);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .patient-table-container {
+    padding: 8px 4px;
+    gap: 12px;
+  }
+  
+  .dashboard {
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .date-time {
+    font-size: 18px;
+  }
+  
+  .year, .month, .day, .hour, .minute, .weekday,
+  .date-time .text {
+    font-size: 18px;
+  }
+  
+  .status-1 .text, .status-2 .text,
+  .status-1 .data, .status-2 .data {
+    font-size: 18px;
+  }
+  
+  .search {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .tag-group {
+    justify-content: flex-start;
+  }
+  
+  .input-keyword {
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+  
+  .list-patient-group {
+    padding: 4px;
+  }
+  
+  .list-patient-head,
+  .list-patient-row {
+    gap: 15px;
+    min-width: 700px;
+  }
+}
+
+@media (max-width: 768px) {
+  .patient-table-container {
+    padding: 4px;
+    gap: 8px;
+  }
+  
+  .dashboard {
+    padding-left: 4px;
+    gap: 12px;
+  }
+  
+  .date-time {
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+  
+  .year, .month, .day, .hour, .minute, .weekday,
+  .date-time .text {
+    font-size: 16px;
+  }
+  
+  .status-group {
+    flex-wrap: wrap;
+  }
+  
+  .status-1 .text, .status-2 .text,
+  .status-1 .data, .status-2 .data {
+    font-size: 16px;
+  }
+  
+  .tag, .tag-current, .tag-clickable, .tag-unclickable {
+    height: 36px;
+    padding: 4px 16px;
+    font-size: 14px;
+  }
+  
+  .tag .text,
+  .tag-current .text,
+  .tag-clickable .text,
+  .tag-clickable .data,
+  .tag-unclickable .text,
+  .tag-unclickable .data {
+    font-size: 14px;
+  }
+  
+  .input-keyword {
+    height: 36px;
+    min-width: 150px;
+    padding: 4px 12px 4px 8px;
+  }
+  
+  .search-input {
+    font-size: 14px;
+  }
+
+  .clear-search-btn {
+    width: 20px;
+    height: 20px;
+  }
+
+  .no-results {
+    font-size: 14px;
+    height: 100px;
+  }
+
+  .search-indicator {
+    height: 50px;
+    font-size: 12px;
+  }
+  
+  .list-patient-group {
+    padding: 2px;
+    border-radius: 12px;
+  }
+  
+  .list-patient-head,
+  .list-patient-row {
+    gap: 10px;
+    min-width: 600px;
+    padding: 4px;
+  }
+  
+  .list-patient-head .text {
+    font-size: 12px;
+  }
+  
+  .tennpo-name,
+  .uketsuke-id,
+  .raiten-time,
+  .patient-name,
+  .birth-date,
+  .male-female,
+  .item-detail,
+  .syohou-kind,
+  .progress {
+    font-size: 14px;
+  }
+  
+  .patient-kana {
+    font-size: 12px;
+  }
+  
+  .patient-name {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .patient-table-container {
+    padding: 2px;
+    gap: 6px;
+  }
+  
+  .date-time {
+    font-size: 14px;
+  }
+  
+  .year, .month, .day, .hour, .minute, .weekday,
+  .date-time .text {
+    font-size: 14px;
+  }
+  
+  .status-1 .text, .status-2 .text,
+  .status-1 .data, .status-2 .data {
+    font-size: 14px;
+  }
+  
+  .tag, .tag-current, .tag-clickable, .tag-unclickable {
+    height: 32px;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+  
+  .tag .text,
+  .tag-current .text,
+  .tag-clickable .text,
+  .tag-clickable .data,
+  .tag-unclickable .text,
+  .tag-unclickable .data {
+    font-size: 12px;
+  }
+  
+  .input-keyword {
+    height: 32px;
+    min-width: 120px;
+    padding: 4px 8px;
+  }
+  
+  .search-input {
+    font-size: 12px;
+  }
+
+  .clear-search-btn {
+    width: 18px;
+    height: 18px;
+  }
+
+  .no-results {
+    font-size: 12px;
+    height: 80px;
+    margin: 10px;
+  }
+
+  .search-indicator {
+    height: 40px;
+    font-size: 10px;
+  }
+  
+  .list-patient-head,
+  .list-patient-row {
+    gap: 8px;
+    min-width: 500px;
+    padding: 2px;
+  }
+  
+  .list-patient-head .text {
+    font-size: 10px;
+  }
+  
+  .tennpo-name,
+  .uketsuke-id,
+  .raiten-time,
+  .patient-name,
+  .birth-date,
+  .male-female,
+  .item-detail,
+  .syohou-kind,
+  .progress {
+    font-size: 12px;
+  }
+  
+  .patient-kana {
+    font-size: 10px;
+  }
+  
+  .patient-name {
+    font-size: 14px;
+  }
+}
+
+/* *********NEW CSS added by sudipto************ */
+/* Apply consistent grid structure */
+.list-patient-head,
+.list-patient-row {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  text-align: left;
+  padding: 8px 0;
+}
+
+/* Style */
+.list-patient-head {
+  font-weight: bold;
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #ccc;
+}
+
+.list-patient-row {
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.list-patient-row.highlighted {
+  background-color: #fafafa;
+}
+
+.header-col,
+.list-patient-row > div {
+  padding: 4px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+
+/* patient details modal new design css added */
+/* Modal styles (integrates with existing theme) */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  font-family: 'BIZ UDPGothic';
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue_3);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.modal-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--glay_2);
+}
+
+.modal-label {
+  font-weight: 600;
+  color: var(--brack);
+}
+
+.modal-value {
+  color: var(--blue_2);
+}
+
+.modal-close-btn {
+  margin-top: 2px;
+  padding: 8px 16px;
+  background: var(--blue_2);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.modal-close-btn:hover {
+  background: var(--blue_3);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* *********END************ */
+/* Patient edit from modal */
+/* Modal actions container */
+.modal-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;   /* ✅ ensures vertical alignment */
+  gap: 12px;
+  position: sticky;
+  bottom: 0;
+  background: var(--white);
+  padding-top: 10px;
+  border-top: 1px solid var(--glay_2);
+}
+.modal-actions-left,
+.modal-actions-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;   /* ✅ keep buttons aligned */
+}
+.modal-input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--glay_2);
+  border-radius: 6px;
+  font-family: 'BIZ UDPGothic';
+  font-size: 14px;
+}
+
+.modal-input:focus {
+  border-color: var(--blue_2);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(44, 129, 198, 0.15);
+}
+
+.modal-edit-btn,
+.modal-save-btn,
+.modal-cancel-btn,
+.modal-close-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.modal-edit-btn {
+  background: var(--blue_2);
+  color: var(--white);
+}
+
+.modal-save-btn {
+  background: var(--blue_3);
+  color: var(--white);
+}
+
+.modal-cancel-btn {
+  background: var(--glay_3);
+  color: var(--white);
+}
+
+.modal-close-btn {
+  background: var(--red_2);
+  color: var(--white);
+}
+
+.modal-edit-btn:hover { background: var(--blue_3); }
+.modal-save-btn:hover { background: var(--blue_2); }
+.modal-cancel-btn:hover { background: var(--glay_5); }
+.modal-close-btn:hover { background: #c0392b; }
+
+/* Pagination CSS */
+.input-keyword {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-input {
+  padding-left: 28px; /* leave space for icon */
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+  gap: 6px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.pagination button:hover {
+  background: #e0e0e0;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination .active-page {
+  background: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+/* Patient Details Modal Styles */ 
+/* Improve modal form inputs */
+.modal-row input,
+.modal-row textarea,
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--glay_2);
+  border-radius: 6px;
+  font-family: 'BIZ UDPGothic';
+  font-size: 14px;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+
+/* Focus state */
+.modal-row input:focus,
+.modal-row textarea:focus,
+.modal-input:focus {
+  border-color: var(--blue_2);
+  background: #fff;
+  box-shadow: 0 0 4px rgba(44, 129, 198, 0.25);
+  outline: none;
+}
+
+/* Textarea specific */
+.modal-row textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+/* Label + field alignment (cleaner spacing) */
+.modal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--glay_2);
+}
+
+.modal-label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--brack);
+}
+
+/* search result design improvement */
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 4px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  z-index: 1000;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.suggestion-item.even {
+  background: #fafafa;
+}
+
+.suggestion-item.odd {
+  background: #fff;
+}
+
+.suggestion-item:hover {
+  background: #007bff;
+  color: #fff;
+}
+
+.suggestion-text {
+  display: block;
+  font-weight: 500;
+}

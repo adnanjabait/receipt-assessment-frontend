@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Details Modal Test</title>
+    <style>
+        :root {
+            --glay_5: #ACCCE0;
+            --glay_3: #C9D3DE;
+            --white: #FFF;
+            --blue_2: #2C81C6;
+            --brack: #051827;
+            --glay_1: #EFF2F6;
+            --glay_2: #D8E4E9;
+            --blue_3: #1469AF;
+            --red_2: #E40004;
+        }
+        
+        body {
+            font-family: 'BIZ UDPGothic', -apple-system, Roboto, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--glay_5);
+        }
+        
+        .test-info {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .test-button {
+            background: var(--blue_2);
+            color: var(--white);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .responsive-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .info-card {
+            background: var(--white);
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--blue_2);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h1>Patient Details Modal - Responsiveness Test</h1>
+        <p>This page demonstrates the enhanced patient details modal with improved responsiveness and complete data display.</p>
+        
+        <h2>✅ Enhancements Made:</h2>
+        <ul>
+            <li><strong>Complete Patient Data:</strong> Shows all available patient information including ID, store ID, creation/update timestamps</li>
+            <li><strong>Enhanced Responsiveness:</strong> Optimized for mobile, tablet, and desktop viewing</li>
+            <li><strong>Improved Styling:</strong> Better visual hierarchy with badges, hover effects, and animations</li>
+            <li><strong>Accessibility:</strong> Support for high contrast mode and reduced motion preferences</li>
+        </ul>
+        
+        <h2>📱 Responsive Breakpoints:</h2>
+        <div class="responsive-info">
+            <div class="info-card">
+                <h3>Desktop (1024px+)</h3>
+                <ul>
+                    <li>Multi-column grid layout</li>
+                    <li>Full modal width (900px max)</li>
+                    <li>Hover animations</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Tablet (768px - 1024px)</h3>
+                <ul>
+                    <li>Adjusted column layout</li>
+                    <li>Reduced padding</li>
+                    <li>Optimized touch targets</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Mobile (480px - 768px)</h3>
+                <ul>
+                    <li>Single column layout</li>
+                    <li>Stacked footer buttons</li>
+                    <li>Full-width display</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Small Mobile (360px - 480px)</h3>
+                <ul>
+                    <li>Minimal padding</li>
+                    <li>Compact font sizes</li>
+                    <li>Optimized spacing</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2>📊 Patient Data Displayed:</h2>
+        <div class="responsive-info">
+            <div class="info-card">
+                <h3>基本情報 (Basic Info)</h3>
+                <ul>
+                    <li>Patient Name (Kana + Kanji)</li>
+                    <li>Patient ID</li>
+                    <li>Birth Date</li>
+                    <li>Gender</li>
+                    <li>Store Name</li>
+                    <li>Store ID</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>受付情報 (Reception Info)</h3>
+                <ul>
+                    <li>Reception Number</li>
+                    <li>Arrival Time</li>
+                    <li>Consultation Item</li>
+                    <li>Prescription Type</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>状態情報 (Status Info)</h3>
+                <ul>
+                    <li>Current Status</li>
+                    <li>Contact Count</li>
+                    <li>Registration Date</li>
+                    <li>Last Updated</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>追加情報 (Additional)</h3>
+                <ul>
+                    <li>Notes/Comments</li>
+                    <li>Special Information</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2>🎨 Visual Enhancements:</h2>
+        <ul>
+            <li><strong>Status Badges:</strong> Color-coded status indicators with proper contrast</li>
+            <li><strong>Prescription Badges:</strong> Type-specific styling for QR, MyNumber, etc.</li>
+            <li><strong>Hover Effects:</strong> Subtle animations on interactive elements</li>
+            <li><strong>Typography:</strong> Proper font hierarchy and sizing</li>
+            <li><strong>Spacing:</strong> Consistent padding and margins throughout</li>
+            <li><strong>Icons:</strong> Visual indicators for contact counts and sections</li>
+        </ul>
+        
+        <h2>♿ Accessibility Features:</h2>
+        <ul>
+            <li>High contrast mode support</li>
+            <li>Reduced motion preferences respected</li>
+            <li>Proper keyboard navigation</li>
+            <li>Screen reader friendly labels</li>
+            <li>Touch-friendly button sizes</li>
+        </ul>
+    </div>
+    
+    <div class="test-info">
+        <h2>How to Test:</h2>
+        <ol>
+            <li>Run the React application: <code>npm start</code></li>
+            <li>Click on any patient row in the table</li>
+            <li>The enhanced modal will open with all patient information</li>
+            <li>Test responsiveness by resizing the browser window</li>
+            <li>Verify all data fields are displayed properly</li>
+        </ol>
+        
+        <p><strong>Note:</strong> The modal now includes:</p>
+        <ul>
+            <li>✅ Patient ID formatting (#0001)</li>
+            <li>✅ Reception number formatting (#001)</li>
+            <li>✅ Formatted timestamps for registration/update</li>
+            <li>✅ Improved status and prescription badges</li>
+            <li>✅ Enhanced mobile experience</li>
+            <li>✅ Complete patient data display</li>
+        </ul>
+    </div>
+</body>
+</html>
