@@ -63,23 +63,22 @@ const PatientTable = () => {
 
   // Fetch patients whenever page changes
 // Extract fetch logic
-  const fetchPatients = async (page = currentPage) => {
+  const fetchPatients = useCallback(async (page = currentPage) => {
     try {
       setLoading(true);
       const data = await patientApi.getAllPatients(page, patientsPerPage);
-      console.log("Fetched patients:", data); 
-      setPatients(data);      // updated for totalPages version
+      setPatients(data);    
       setTotalPages(data[0].totalPages);
     } catch (err) {
       setError(err.message || "Something went wrong");
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage, patientsPerPage]); // dependencies used inside
 
   useEffect(() => {
     fetchPatients(currentPage);
-  }, [currentPage]);
+  }, [currentPage, fetchPatients]);
 
   // Load stats
   useEffect(() => {
